@@ -1,0 +1,43 @@
+$ ./vl -m p05_seqprob bench --extra-voices --workers 4
+
+== cases ==
+SNR    system                    digit errors  95% range   whole number right  95% range
+-----  ------------------------  ------------  ----------  ------------------  ----------
+20 dB  audio only                       20.5%  14% to 27%               18.5%  6% to 33%
+20 dB  audio + LM                       10.6%  7% to 14%                41.0%  25% to 59%
+20 dB  audio + LM + check digit          7.5%  3% to 12%                76.0%  62% to 88%
+10 dB  audio only                       28.6%  23% to 35%                9.0%  2% to 17%
+10 dB  audio + LM                       17.4%  12% to 23%               23.5%  14% to 34%
+10 dB  audio + LM + check digit         15.7%  9% to 23%                56.0%  41% to 71%
+5 dB   audio only                       40.6%  31% to 50%                3.5%  0% to 8%
+5 dB   audio + LM                       27.5%  20% to 36%               10.0%  4% to 17%
+5 dB   audio + LM + check digit         27.6%  19% to 37%               28.5%  15% to 43%
+
+== templates ==
+SNR    system      digit errors  95% range   whole number right  95% range
+-----  ----------  ------------  ----------  ------------------  ----------
+20 dB  audio only         20.9%  16% to 27%               32.5%  20% to 45%
+20 dB  audio + LM          7.8%  5% to 12%                67.0%  51% to 81%
+10 dB  audio only         30.3%  24% to 37%               18.5%  10% to 28%
+10 dB  audio + LM         15.9%  8% to 27%                52.0%  40% to 63%
+5 dB   audio only         39.1%  31% to 48%               14.0%  8% to 21%
+5 dB   audio + LM         27.4%  14% to 43%               35.5%  23% to 50%
+
+== uniform ==
+SNR    system      digit errors  95% range   whole number right  95% range
+-----  ----------  ------------  ----------  ------------------  ----------
+20 dB  audio only         21.2%  15% to 27%               36.0%  23% to 50%
+20 dB  audio + LM         20.3%  14% to 27%               37.0%  22% to 53%
+10 dB  audio only         34.0%  28% to 40%               14.0%  6% to 23%
+10 dB  audio + LM         32.8%  27% to 38%               16.0%  8% to 25%
+5 dB   audio only         45.5%  37% to 54%                8.5%  3% to 16%
+5 dB   audio + LM         44.1%  37% to 52%                7.5%  2% to 15%
+
+== What the caller gets (case numbers, one caller in five not on file) ==
+SNR    right record  asked again  wrong record  correctly not on file
+-----  ------------  -----------  ------------  ---------------------
+20 dB         35.5%        54.5%          0.0%                  10.0%
+10 dB         16.0%        78.5%          0.0%                   5.5%
+5 dB           4.0%        92.0%          1.0%                   3.0%
+
+1800 calls in 362 s

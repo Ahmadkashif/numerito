@@ -27,7 +27,7 @@ LETTERS = "abcdefghijklmnopqrstuvwxyz"
 VAD_SNR_DB = 10.0
 VAD_SECONDS = 9
 WIDGET_CALLS = 14
-SPANISH_WORDS = (("seis", 6), ("siete", 7), ("dos", 2), ("nueve", 9))
+SPANISH_WORDS = (("seis", 6), ("siete", 7))
 
 
 def letter_counts() -> dict:
