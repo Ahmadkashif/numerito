@@ -1,14 +1,14 @@
 # Customer brief: P5 Sequence Probability (Numerito)
 
-From `learning/research_notes/project-customer-briefs.md`, written 22 Dec 2026 around the user's pick. Page: https://claude.ai/artifact/QxpTtjo35z6ZncwyL9KsLu
+Written 22 Dec 2026. The customer problem was picked from a research vault of real-world problems; this brief aims the build at it.
 
 **Scope:** Fits the spec
 
 **Customer:** Spanish-language tax prep firms filing 50-200+ ITIN (W-7) applications a season
 
-**Their pain:** "Clients call us over and over about their ITIN, and the IRS line is the only way to check it."
+**The problem, as the customer would put it** (a paraphrase from research notes, not a quote from a real person): "Clients call us over and over about their ITIN, and the IRS line is the only way to check it."
 
-**Evidence:** Unsourced (model-written) · fit inferred. Vault entry `niches/tax-prep-firms/spanish-language-tax-prep/fix.md` in `~/Desktop/code/problem-discovery-index/problem-index/`.
+**Evidence:** Unsourced (model-written) · fit inferred. Research vault entry `niches/tax-prep-firms/spanish-language-tax-prep/fix.md`.
 
 ## What changes in the build
 
@@ -28,7 +28,7 @@ Digit error rate and whole-number exact match (all 9 digits right) on held-out s
 
 > For an ID number, one wrong digit means the wrong record, so I report exact match on the whole string, not just digit error.
 
-## Before saying it in public
+## Limits and guardrails
 
 - FSDD is English, but these callers speak Spanish. Spanish digits need recorded or TTS audio (check Kokoro's Spanish voices), flagged as synthetic.
 - The agent can't check IRS status; it answers from the firm's own records.
