@@ -1,0 +1,12 @@
+$ ./vl -m p05_seqprob tracker --list 8
+6000 invented cases. The first 8:
+number     invented name  status     since
+---------  -------------  ---------  ----------
+241000017  Noa Ejemplo    assigned   2026-03-06
+241000108  Bruno Prueba   sent       2026-02-16
+241000116  Lucía Muestra  sent       2026-04-03
+241000124  Irene Ejemplo  documents  2026-02-25
+241000157  Lucía Ejemplo  assigned   2026-01-05
+241000165  Clara Prueba   documents  2026-01-22
+241000173  Irene Muestra  assigned   2026-01-30
+241000199  Noa Prueba     assigned   2026-01-20

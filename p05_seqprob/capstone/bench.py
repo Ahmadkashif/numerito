@@ -117,6 +117,7 @@ def rates(m: list[dict]) -> dict:
     return {"der": sum(x["errors"] for x in m) / sum(x["digits"] for x in m), "exact": float(np.mean([x["exact"] for x in m]))}
 
 
+# [S19] how sure are we? Redraw the callers, then their calls
 def interval(m: list[dict], key: str, seed: int = DEFAULT_SEED) -> list[float]:
     """95% range from redrawing speakers, then calls within each speaker."""
     rng, groups = np.random.default_rng(seed), {}

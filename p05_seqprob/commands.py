@@ -252,7 +252,7 @@ def show_call(call, heard, reply) -> None:
     kv("agent", reply.action + (f": {reply.case.sentence()}" if reply.case else ""))
 
 
-# [S19] where the time goes
+# [S16] where the time goes
 def run_latency(args) -> None:
     settings, ear, splitter, temperature = bench.frozen_settings()
     names, stages, waits, factors = calls.speakers(), defaultdict(list), [], []

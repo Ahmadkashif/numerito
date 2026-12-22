@@ -1,0 +1,10 @@
+$ ./vl -m p05_seqprob sample --data cases
+first symbol: 0.00 bits of doubt
+  263003400
+  242008346
+  244008288
+  243003831
+  261005520
+  262009527
+  251006638
+  262009978

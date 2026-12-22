@@ -9,6 +9,7 @@ exactly as confident as a right one.
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
+from functools import lru_cache
 
 import numpy as np
 
@@ -34,6 +35,7 @@ class Symptom:
     lesson: str
 
 
+@lru_cache(maxsize=None)       # most faults compare against the same healthy calls
 def _probe(**changes) -> list[tuple[str, np.ndarray]]:
     """The same 24 dev calls at 20 dB, with something changed. Returns (truth, digit scores)."""
     settings, ear, splitter, temperature = bench.frozen_settings()

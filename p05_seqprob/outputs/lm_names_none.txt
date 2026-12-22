@@ -1,0 +1,10 @@
+$ ./vl -m p05_seqprob lm --smoothing none --n 3
+
+== names: 23596 sequences to fit, 5898 held out ==
+model   smoothing  perplexity  bits  nats  weights
+------  ---------  ----------  ----  ----  -------
+1-gram  none            16.71  4.06  2.82
+2-gram  none              inf   inf   inf
+3-gram  none              inf   inf   inf
+
+inf means: one held-out pair was never seen, so the model called the text impossible.

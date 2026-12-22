@@ -1,0 +1,9 @@
+$ ./vl -m p05_seqprob trap
+
+== 600 test calls: ask again, or open the most similar case? ==
+agent         right record  asked again  wrong record  correctly not on file
+------------  ------------  -----------  ------------  ---------------------
+asks again           15.7%        78.8%          1.2%                   4.3%
+nearest case         18.3%         0.0%         81.7%                   0.0%
+
+When the caller's number isn't on file, the nearest-case agent opens a stranger's record 100.0% of the time.
