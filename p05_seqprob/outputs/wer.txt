@@ -1,0 +1,7 @@
+$ ./vl -m p05_seqprob wer --ref two six one zero zero four --hyp two six five one zero zero
+REF  two six *    one zero zero four
+HYP  two six five one zero zero *
+             I                  D
+
+0 substitutions, 1 deletions, 1 insertions over 6: 33.3%
+jiwer says                                         33.3%

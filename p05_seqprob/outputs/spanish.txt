@@ -1,0 +1,22 @@
+$ ./vl -m p05_seqprob spanish
+
+== Real Spanish digits: 5450 clips, 3198 people, 639 of them only in the test ==
+digit  cero  uno  dos   tres  cuatro  cinco  seis  siete  ocho  nueve
+-----  ----  ---  ----  ----  ------  -----  ----  -----  ----  -----
+clips   230  690  1244   816     524    378   418    404   382    364
+line noise  digits right
+----------  ------------
+none               87.5%
+20 dB              86.4%
+10 dB              81.3%
+5 dB               73.9%
+average over the ten digits, 20 dB                 84.9%
+always guessing the most common digit              22.9%
+the English model on the same clips                14.4%
+
+== Synthetic voices (Kokoro), scored apart ==
+voice     digits right of 10, 20 dB
+--------  -------------------------
+ef_dora                           9
+em_alex                           9
+em_santa                          8

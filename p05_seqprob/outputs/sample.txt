@@ -1,0 +1,10 @@
+$ ./vl -m p05_seqprob sample
+first symbol: 4.26 bits of doubt
+  rookameda
+  man
+  tren
+  ane
+  arye
+  sauanjakshasishayleea
+  aul
+  izie

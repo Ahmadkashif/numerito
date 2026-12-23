@@ -1,0 +1,20 @@
+$ ./vl -m p05_seqprob faults
+fault           measured                         right    broken
+--------------  -------------------------------  -------  ------
+unsmoothed      trigram perplexity on new names    9.273     inf
+no-log          2000 steps: ln P, and plain P      -3313       0
+lm-too-strong   digit errors after search        0.09722  0.8287
+wrong-codec     digit errors, audio only           0.213  0.9907
+lost-frames     digit errors, audio only           0.213  0.2685
+short-hangover  pieces found per nine digits       9.292   9.625
+no-reject       wrong record read out                  0  0.1667
+speaker-leak    digit errors, audio only           0.213  0.0787
+
+unsmoothed: one unseen triple makes a whole text impossible
+no-log: 2000 small numbers multiplied together round to zero
+lm-too-strong: the model stops listening and invents a likely number
+wrong-codec: mu-law bytes read as linear samples are loud noise
+lost-frames: one message in five lost: the sound is cut up and pauses shrink
+short-hangover: the silence inside 'six' or 'eight' ends the digit too early
+no-reject: it always answers, so close calls become somebody else's case
+speaker-leak: the caller was in the training set, so the score is flattering and false

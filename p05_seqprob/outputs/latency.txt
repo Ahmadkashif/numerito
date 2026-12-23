@@ -1,0 +1,15 @@
+$ ./vl -m p05_seqprob latency
+
+== 60 calls at 10 dB, one process, shared machine ==
+stage    uses per call  median ms  95th percentile ms
+-------  -------------  ---------  ------------------
+decode             410      0.019               0.033
+detect             410      0.071               0.123
+name                 9      0.867               4.499
+search               1      8.145              20.488
+look up              1      0.007               0.056
+real-time factor (compute / audio)                 0.0121
+computing the answer after the last digit          10.5 ms
+waiting to be sure the caller has finished         800 ms
+end of speech to answer                            810 ms
+machine load before the run                        cores 0 to 7 were 98% busy before the run

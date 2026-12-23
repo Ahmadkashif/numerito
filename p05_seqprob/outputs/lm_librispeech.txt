@@ -1,0 +1,8 @@
+$ ./vl -m p05_seqprob lm --data librispeech --n 3
+
+== librispeech: 2226 sequences to fit, 477 held out ==
+model   smoothing  perplexity  bits  nats  weights
+------  ---------  ----------  ----  ----  --------------
+1-gram  interp         206.06  7.69  5.33            1.00
+2-gram  interp         149.36  7.22  5.01  0.59 0.41
+3-gram  interp         147.37  7.20  4.99  0.59 0.38 0.03

@@ -1,0 +1,15 @@
+$ ./vl -m p05_seqprob hmm-vad
+
+== Two states, counted from P3's dev clips ==
+chance to stay silent, per 10 ms                   0.9913
+chance to stay in speech, per 10 ms                0.9731
+SNR dB  detector  frame F1  false alarms  missed words  words
+------  --------  --------  ------------  ------------  -----
+ 20.00  p3            0.75            59             0    487
+ 20.00  hmm           0.71            21             0    487
+ 10.00  p3            0.71            63             0    487
+ 10.00  hmm           0.65            27             0    487
+  5.00  p3            0.69            67             0    487
+  5.00  hmm           0.60            28             1    487
+  0.00  p3            0.62            70            30    487
+  0.00  hmm           0.48            30           128    487

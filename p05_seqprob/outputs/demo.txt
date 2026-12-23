@@ -1,0 +1,122 @@
+$ ./vl -m p05_seqprob demo --no-pause --no-play
+
+==============================================================================
+ STEP 1 of 8  The customer's problem
+==============================================================================
+A tax prep firm files W-7 forms for Spanish-speaking clients. They keep calling to ask
+'where is my application?'. This agent hears a case number and reads out the firm's own
+note. It can't ask the IRS, and every name and case here is invented.
+
+==============================================================================
+ STEP 2 of 8  One message from the phone network
+==============================================================================
+Twilio sends 50 of these a second. The payload is 160 bytes of mu-law sound, as text.
+{
+ "event": "media",
+ "sequenceNumber": "2",
+ "media": {
+  "track": "inbound",
+  "chunk": "1",
+  "timestamp": "0",
+  "payload": "ee79/G/vdHD+dXl5/vT0cXp+..."
+ },
+ "streamSid": "MZ00000000000000000000000000000000"
+}
+
+==============================================================================
+ STEP 3 of 8  theo reads a number
+==============================================================================
+The digit model has never heard this person. Read each row: best guess, second guess.
+  audio: data/p05_cache/demo_good.wav   (the call at 20 dB)
+caller theo, 20 dB, says 253005698
+from s  to s  best  chance  second  chance
+------  ----  ----  ------  ------  ------
+  0.04  0.63     6     95%       9      2%
+  0.80  1.22     2     96%       0      2%
+  1.49  1.80     9     51%       5     48%
+  2.12  2.68     3     52%       8     34%
+  2.87  3.36     0     99%       2      0%
+  3.60  4.02     2     67%       0     28%
+  4.34  4.67     5     98%       9      1%
+  4.87  5.13     6     97%       8      2%
+  5.39  5.82     9     85%       1      9%
+  6.11  6.51     8     77%       6     21%
+audio only                                         6293025698
+with language model and check digit                253005698   lead 5.2
+agent                                              answer: the IRS asked for more papers on 20 Mar, please call the office
+
+==============================================================================
+ STEP 4 of 8  Why the number itself helps
+==============================================================================
+Season, office, two fixed zeros, case, check digit. The zeros also make sure it can't be anybody's SSN.
+  25      3       00     569   8
+  season  office  fixed  case  check digit
+check digit fits 253005698                         True
+check digit fits 253005798 (one digit changed)     False
+
+==============================================================================
+ STEP 5 of 8  A bad line: ask again
+==============================================================================
+Two numbers are too close. A wrong record is worse than a repeated question.
+  audio: data/p05_cache/demo_bad.wav   (the same caller on a noisy line)
+caller theo, 5 dB, says 251003364
+from s  to s  best  chance  second  chance
+------  ----  ----  ------  ------  ------
+  0.34  0.62     6     73%       9      9%
+  0.99  1.05     6     86%       3      6%
+  2.45  2.52     6     76%       1     11%
+  2.93  3.07     6     33%       3     33%
+  3.40  3.49     6     92%       3      5%
+  4.67  4.74     6     69%       3     28%
+  5.07  5.30     6     86%       8      7%
+  5.44  5.49     6     52%       1     34%
+  7.38  7.43     1     45%       6     43%
+audio only                                         666666661
+with language model and check digit                262006661   lead 0.8
+agent                                              ask again
+candidate  behind the best by
+---------  ------------------
+262006661                0.00
+263006611                0.85
+261006811                2.36
+
+==============================================================================
+ STEP 6 of 8  How long the caller waits
+==============================================================================
+Almost all of it is waiting to be sure the caller has finished.
+computing                                          10 ms
+waiting for silence                                800 ms
+compute time / audio time                          0.012
+
+==============================================================================
+ STEP 7 of 8  The scoreboard
+==============================================================================
+600 case-number calls: 200 numbers, three noise levels, six callers the model never heard.
+
+== cases ==
+SNR    system                    digit errors  95% range   whole number right  95% range
+-----  ------------------------  ------------  ----------  ------------------  ----------
+20 dB  audio only                       22.6%  19% to 26%               12.0%  5% to 21%
+20 dB  audio + LM                       12.9%  10% to 16%               33.0%  23% to 44%
+20 dB  audio + LM + check digit         10.8%  7% to 15%                65.5%  54% to 77%
+10 dB  audio only                       36.4%  27% to 45%                3.5%  0% to 8%
+10 dB  audio + LM                       22.7%  17% to 28%               10.5%  5% to 17%
+10 dB  audio + LM + check digit         22.6%  17% to 29%               37.0%  25% to 49%
+5 dB   audio only                       49.9%  40% to 60%                0.5%  0% to 2%
+5 dB   audio + LM                       33.8%  26% to 43%                3.0%  0% to 6%
+5 dB   audio + LM + check digit         35.8%  27% to 46%               15.0%  7% to 24%
+
+== What the caller gets (case numbers, one caller in five not on file) ==
+SNR    right record  asked again  wrong record  correctly not on file
+-----  ------------  -----------  ------------  ---------------------
+20 dB         30.5%        61.0%          0.5%                   8.0%
+10 dB         13.0%        81.5%          1.5%                   4.0%
+5 dB           3.5%        94.0%          1.5%                   1.0%
+
+==============================================================================
+ STEP 8 of 8  What about Spanish?
+==============================================================================
+Real recorded Spanish digits, one at a time, from people the model never heard.
+real Spanish digits right, 20 dB                   86.4%
+people in that test                                639
+The calls you just heard are English. No Spanish caller has read a whole number to this agent yet.

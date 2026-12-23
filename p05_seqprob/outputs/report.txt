@@ -1,0 +1,2 @@
+$ ./vl -m p05_seqprob report
+wrote REPORT.md

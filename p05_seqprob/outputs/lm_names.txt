@@ -1,0 +1,9 @@
+$ ./vl -m p05_seqprob lm
+
+== names: 23596 sequences to fit, 5898 held out ==
+model   smoothing  perplexity  bits  nats  weights
+------  ---------  ----------  ----  ----  -------------------
+1-gram  interp          16.71  4.06  2.82                 1.00
+2-gram  interp          11.61  3.54  2.45  0.02 0.98
+3-gram  interp           9.27  3.21  2.23  0.01 0.08 0.91
+4-gram  interp           8.09  3.02  2.09  0.01 0.08 0.24 0.67
