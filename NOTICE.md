@@ -25,3 +25,7 @@ No speaker codes from MSWC or Common Voice are stored in this repo. Common Voice
 ## In the deck, outside this repo
 
 The deck's call clips come from FSDD (CC BY-SA 4.0), mixed with Speech Commands background noise (CC BY 4.0). Its real Spanish clips come from MSWC (CC BY 4.0), resampled to 8 kHz.
+
+## Telemetry in onnxruntime
+
+The shared environment has onnxruntime 1.31.1, which includes a client for Microsoft's telemetry collector and keeps a device ID and an event queue in `~/.cache/Microsoft/DeveloperTools/.onnxruntime/`. `./vl` sets `ORT_DISABLE_TELEMETRY=1`, so any run here that loads onnxruntime, directly or through another library, leaves it off. In a test with a fresh cache folder, that setting stopped it writing either file. Runs made before 24 December 2026 did not have it set.
